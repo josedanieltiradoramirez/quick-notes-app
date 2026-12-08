@@ -1,272 +1,111 @@
 # Quick Notes
 
-A full-stack note-taking web application built with **FastAPI**, **PostgreSQL**, and **Vanilla JavaScript**, designed to help users organize notes, notebooks, folders, and bibliographic references.
+**A full-stack note-taking web application for organizing notes into notebooks, folders, and bibliographic references.**
 
-## Live Demo
+[Live Demo](https://quick-notes-app-blfx.onrender.com/) | [Demo Video](https://lnkd.in/p/eAVQC6Hp)
 
-**Application:** https://quick-notes-app-blfx.onrender.com/
+**Demo access:** create your own account on the live demo to try it. This is a public demo: please don't use real passwords or sensitive data.
 
-## GitHub Repository
+> The demo runs on Render's free tier, so the first load may take a few seconds while the service wakes up.
 
-https://github.com/josedanieltiradoramirez/quick-notes-app
+## Overview
 
----
-
-## About the Project
-
-Quick Notes is a personal knowledge management application that allows users to create, organize, and manage notes using notebooks, folders, bibliographies, and tags.
-
-This project was developed as a portfolio project to demonstrate full-stack development skills, including backend API development, authentication, relational database design, frontend development, and cloud deployment.
-
----
+Quick Notes is a personal knowledge management app: notes can be organized into notebooks, folders, and bibliographies, tagged, searched, and filtered. It was built as a portfolio project to practice REST API design, JWT authentication, relational database modeling, and cloud deployment.
 
 ## Features
 
-### Authentication
-
-* User registration
-* User login
-* JWT authentication
-* Protected API endpoints
-* User-specific data isolation
-
-### Notes
-
-* Create, edit, and delete notes
-* Search notes
-* Associate notes with notebooks
-* Associate notes with folders
-* Associate notes with bibliographies
-
-### Notebooks
-
-* Create, edit, and delete notebooks
-* Organize notes into notebooks
-* Notebook filtering
-
-### Folders
-
-* Create, edit, and delete folders
-* Organize notes into folders
-* Folder filtering
-
-### Bibliographies
-
-* Create, edit, and delete bibliographies
-* Associate notes with bibliographic references
-* Bibliography filtering
-
-### Additional Features
-
-* Tag system
-* Dynamic filtering
-* Modal-based UI
-* Responsive design
-* Database migrations with Alembic
-
----
-
-## Tech Stack
-
-### Backend
-
-* FastAPI
-* SQLAlchemy
-* Alembic
-* PostgreSQL
-* JWT Authentication
-* Passlib
-* Python-Jose
-
-### Frontend
-
-* HTML5
-* CSS3
-* Vanilla JavaScript
-* Jinja2 Templates
-
-### Database
-
-* PostgreSQL
-
-### Deployment
-
-* Render Web Service
-* Render PostgreSQL Database
-
----
-
-## Database Design
-
-The application uses a relational database design with:
-
-* Users
-* Notes
-* Notebooks
-* Folders
-* Bibliographies
-* Note-Notebook relationships
-* Note-Bibliography relationships
-
-Features include:
-
-* One-to-many relationships
-* Many-to-many relationships
-* User ownership and authorization
-* Database migrations using Alembic
-
----
-
-## Authentication
-
-Authentication is implemented using JWT (JSON Web Tokens).
-
-The application supports:
-
-* User registration
-* User login
-* Token generation
-* Protected routes
-* Authorization headers
-* Automatic logout when tokens expire
-
----
+- User registration and login with JWT authentication, protected endpoints, and automatic logout when the token expires
+- User-specific data isolation: each user only sees and edits their own data
+- Create, edit, and delete notes, notebooks, folders, and bibliographies
+- Associate notes with notebooks, folders, and bibliographic references
+- Search across note fields
+- Tag system with dynamic filtering by notebook, folder, bibliography, and tag
+- Modal-based, responsive interface
+- Database migrations with Alembic
 
 ## Screenshots
 
-### Login
+![All notes view](docs/all_notes_view.png)
 
-![Login](docs/login_screen.png)
-
-### Register 
-![Register](docs/register_screen.png)
-
-### All Notes view
-
-![All Notes](docs/all_notes_view.png)
-
-### Notebooks View
-
-![Notebooks](docs/notebooks_view.png)
-
-### Folders View
-
-![Folders](docs/folders_view.png)
-
-### Bibliographies View
-
-![Bibliographies](docs/bibliographies_view.png)
-
-### New note creation
+![Notebooks view](docs/notebooks_view.png)
 
 ![New note creation](docs/new_note_modal.png)
 
-### Notes repository
-![Notes repository](docs/note_created.png)
-
-### New notebook creation
-
-![New notebook form](docs/new_notebook_form.png)
-
-### Notebook inside notebook
-
 ![Notebook inside notebook](docs/notebook_inside_notebook.png)
-
-### New bibliography creation
-
-![New notebook form](docs/new_bibliography_form.png)
-
-### Inheritance of properties
-
-![Inheritance of properties](docs/inheritance_of_properties.png)
-
-### Filters inheritance
 
 ![Filters inheritance](docs/filters_inheritance.png)
 
-### Relation many to many
+![Many-to-many relationships](docs/relation_many_to_many.png)
 
-![Many to Many](docs/relation_many_to_many.png)
+## Data model
 
----
+Users own notes, notebooks, folders, and bibliographies. The model combines one-to-many relationships (for example, a user and their notes) with many-to-many relationships (notes with notebooks, and notes with bibliographies), and every query is scoped to the authenticated user.
 
-## Local Installation
+## Tech Stack
 
-Clone the repository:
+| Category | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| ORM & Migrations | SQLAlchemy, Alembic |
+| Database | PostgreSQL |
+| Authentication | JWT (Passlib, Python-Jose) |
+| Frontend | HTML5, CSS3, Vanilla JavaScript, Jinja2 |
+| Deployment | Render (web service and PostgreSQL database) |
+
+## Running Locally
+
+**Requirements:** Python 3.x and a PostgreSQL database (local or hosted).
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/josedanieltiradoramirez/quick-notes-app.git
 cd quick-notes-app
-```
 
-Create a virtual environment:
-
-```bash
+# 2. Create and activate a virtual environment
 python -m venv venv
-```
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Linux / macOS
 
-Activate the virtual environment:
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
+# 3. Install dependencies
 pip install -r requirements.txt
 ```
 
-Create a `.env` file:
+**4. Configure environment variables.** Create a `.env` file in the project root:
 
 ```env
-DATABASE_URL=your_database_url
-SECRET_KEY=your_secret_key
+DATABASE_URL=postgresql://username:password@localhost:5432/quick_notes
+SECRET_KEY=GENERATE_A_RANDOM_SECRET
 ```
 
-Run migrations:
+| Variable | Description |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `SECRET_KEY` | Secret used to sign JWT tokens. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(32))"` |
 
 ```bash
+# 5. Apply database migrations
 alembic upgrade head
-```
 
-Start the application:
-
-```bash
+# 6. Run the application
 uvicorn app.main:app --reload
 ```
 
-Open:
+The app will be available at `http://127.0.0.1:8000`.
 
-```
-http://127.0.0.1:8000
-```
 
----
+## Roadmap
 
-## What I Learned
+- Docker support
+- Automated testing and CI/CD
+- New note-organization features
 
-Through this project, I gained practical experience with:
+## Status
 
-* REST API development using FastAPI
-* JWT authentication and authorization
-* SQLAlchemy ORM
-* Database migrations using Alembic
-* PostgreSQL database design
-* Many-to-many relationships
-* Frontend development with vanilla JavaScript
-* Full-stack application deployment
-* Cloud hosting using Render
-* Git and GitHub workflows
-
----
-
+Portfolio project, still evolving.
 
 ## Author
 
-**Jose Daniel Tirado Ramirez**
+**José Daniel Tirado Ramírez** | Technical Support Engineer | Python, FastAPI, PostgreSQL
 
-* GitHub: https://github.com/josedanieltiradoramirez
-* LinkedIn: https://linkedin.com/in/josedanieltiradoramirez
+- GitHub: https://github.com/josedanieltiradoramirez
+- LinkedIn: https://www.linkedin.com/in/josedanieltiradoramirez
