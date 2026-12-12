@@ -31,6 +31,7 @@ const buttonCloseModal = document.querySelector('#button-close-modal')
 const modal = document.querySelector('#note-modal')
 const inputTitle = document.querySelector('#input-note-title')
 const inputBody = document.querySelector('#input-note-body')
+const inputNoteType = document.querySelector('#input-note-type')
 
 // edit note modal
 const editModal = document.querySelector('#edit-note-modal')
